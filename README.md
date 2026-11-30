@@ -91,3 +91,42 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 | **Target Lab & OS** | [DVWA (GitHub)](https://github.com/digininja/DVWA) · [DVWA VM](https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/) · [Kali Linux](https://www.kali.org/get-kali/) · Docker (`vulnerables/web-dvwa`) | Menjalankan lingkungan target aplikasi web rentan secara terisolasi dan sistem operasi pengujian |
 | **Virtualisasi & Password** | [VirtualBox](https://www.virtualbox.org/wiki/Downloads) · [VMware](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) · [Hashcat](https://hashcat.net/hashcat/) · [John the Ripper](https://www.openwall.com/john/) | Virtualisasi lab terisolasi dan pengujian kekuatan kredensial/*hash* |
 | **Utilitas & Wordlist** | [CyberChef](https://gchq.github.io/CyberChef/) · [VS Code](https://code.visualstudio.com/download) · [SecLists (`rockyou.txt`)](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz) | *Encoding/decoding* berbasis web, editor skrip/dokumentasi, dan *wordlist* simulasi autentikasi di lab |
+
+---
+
+## Tools & Link Unduhank
+
+| Tool | Link Resmi / Unduhan |
+| :--- | :--- |
+| **FoxyProxy Chrome** | https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp |
+| **Burp Suite Community Edition** | https://portswigger.net/burp/communitydownload |
+| **DVWA VM** | https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/ |
+| **Nmap** | https://nmap.org/download.html |
+| **SQLMap** | https://sqlmap.org/ |
+| **ffuf** | https://github.com/ffuf/ffuf/releases |
+| **Nuclei** | https://github.com/projectdiscovery/nuclei/releases |
+| **Visual Studio Code** | https://code.visualstudio.com/download |
+
+### B. Software Opsional
+| Tool | Link Resmi / Unduhan |
+| :--- | :--- |
+| **VirtualBox** | https://www.virtualbox.org/wiki/Downloads |
+| **VMware Workstation** | https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion |
+| **Hashcat** | https://hashcat.net/hashcat/ |
+| **John the Ripper** | https://www.openwall.com/john/ |
+
+### C. Vulnerable Web App (Target Praktek via Docker) & OS
+| Resource | Link Resmi / Unduhan |
+| :--- | :--- |
+| **DVWA** | https://github.com/digininja/DVWA |
+| **Kali Linux** | https://www.kali.org/get-kali/ |
+
+### D. Tools Berbasis Web (Tidak Perlu Install)
+| Tool | Link Akses |
+| :--- | :--- |
+| **CyberChef** | https://gchq.github.io/CyberChef/ |
+
+### E. File / Resource Pendukung
+| Resource | Link Resmi / Unduhan |
+| :--- | :--- |
+| **Wordlist `rockyou.txt` (untuk demo brute force)** | https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz |
