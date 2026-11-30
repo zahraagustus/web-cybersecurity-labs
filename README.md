@@ -73,4 +73,3 @@ Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*)
 | **CyberChef** | Utilitas berbasis web untuk *encoding/decoding*, *hashing*, kompresi, dan analisis format data. | https://gchq.github.io/CyberChef/ |
 ```[cite: 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
 
-Kalau `README.md` utama ini sudah di-*commit*, kita bisa langsung lanjut bikin sub-folder pertamanya (**`week01-p1-web-fundamentals/README.md`**) dari isi `P1_ZahraAgustina.pdf` kamu[cite: 7, 10, 11, 12, 13]. Sudah siap di-*commit* belum nih, Zahra?
