@@ -10,13 +10,13 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 
 ## Ringkasan Progres Kurikulum
 
-| Week | Pertemuan | Topik Utama | Status |
+| Week | Pertemuan | Topik & Fokus Tugas | Status |
 | :--- | :--- | :--- | :---: |
-| **Week 01** | Pertemuan 1 | Fundamental Cybersecurity & Web Security | Completed |
-| **Week 01** | Pertemuan 2 | OWASP Top 10 Overview | Completed |
-| **Week 02** | Pertemuan 3 | Injection Attack (SQLi, XSS, Command Injection) | Completed |
-| **Week 02** | Pertemuan 4 | Authentication & Session Security | Completed |
-| **Week 03** | Pertemuan 5 | Security Testing Tools (Burp Suite, ffuf, Nuclei, Nmap) | Completed |
+| **Week 01** | Pertemuan 1 | Fundamental Cybersecurity & Web Security (DVWA Setup, HTTP/Cookie DevTools, Studi Kasus BSI) | Completed |
+| **Week 01** | Pertemuan 2 | OWASP Top 10 Overview (Mapping DVWA, Global Breach & Analisis Komparatif BSI 2023) | Completed |
+| **Week 02** | Pertemuan 3 | Injection Attack & Linux Wargame Challenge (**OverTheWire Bandit Level 0 – 33**) | Completed |
+| **Week 02** | Pertemuan 4 | Authentication, Session Security & Hunting Flag (**CyLab Security Academy**) | Completed |
+| **Week 03** | Pertemuan 5 | Security Testing Tools (**Burp Suite**, **ffuf**, **Nuclei**, **Nmap**) | In Progress |
 | **Week 03** | Pertemuan 6 | Secure Coding, Security Headers & Bug Reporting | In Progress |
 
 <details>
@@ -38,7 +38,7 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 ### Week 01 — Web Fundamentals & OWASP Top 10
 - **Setup Lingkungan Lab DVWA (Docker):** Menjalankan kontainer `vulnerables/web-dvwa` pada port `88:80` dengan tingkat keamanan dikonfigurasi ke **Low** sebagai lingkungan simulasi kerentanan dasar.
 - **Analisis HTTP Traffic & Cookie Security:** Inspeksi *Network* dan *Application > Cookies* via Browser DevTools membandingkan **Detik.com** (594 *requests*, status `302`, cookie `_dtma` tanpa `HttpOnly`, header `Access-Control-Allow-Origin: *`) dengan **Wikipedia** (40 *requests*, status `304`, cookie sesi `WMF` dengan atribut `HttpOnly`, header `Cache-Control`).
-- **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta analisis insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023**.
+- **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta analisis insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023** ditinjau dari aspek *CIA Triad*.
 
 <details>
 <summary><strong>Lihat Tabel Observasi HTTP DevTools (Pertemuan 1)</strong></summary>
@@ -67,17 +67,29 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 
 </details>
 
-### Week 02 — Injection, Authentication & Session Security
-- **Pertemuan 3 (Injection Attack):** Praktik pengujian dan eksploitasi celah injeksi pada aplikasi web (*SQL Injection*, *Cross-Site Scripting* / XSS, dan *Command Injection*) serta otomatisasi pengujian dengan **SQLMap**.
-- **Pertemuan 4 (Authentication & Session Security):** Analisis alur autentikasi, *password attack*, *session hijacking*, keamanan *cookie*, dan penerapan *Multi-Factor Authentication* (MFA).
+---
 
-### Week 03 — Security Testing Tools & Secure Coding
-- **Pertemuan 5 (Security Testing Tools):** Praktik penggunaan *security testing tools* (**Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**) di lingkungan *command-line* dan lab lokal.
-- **Pertemuan 6 (Secure Coding & Best Practices):** *Upcoming* — *input validation*, *output encoding*, proteksi CSRF, keamanan *file upload*, *security headers*, *developer checklist*, dan penyusunan **Bug Report**.
+### Week 02 — Linux Wargame & Hunting Flag CTF
+- **Pertemuan 3 — OverTheWire Bandit Wargame (Level 0 – Level 33):** Menyelesaikan 34 level tantangan *command-line* Linux melalui koneksi SSH (`bandit.labs.overthewire.org` port `2220`) menggunakan dokumentasi manual (`man`, `--help`) untuk membangun fondasi pengoperasian sistem Linux dalam keamanan siber.
+- **Pertemuan 4 — Hunting Flag CTF (CyLab Security Academy):** Menyelesaikan *hunting flag* dan *learning path* **Python in CTF's** (6/6 modul selesai) sebagai penguatan logika pemrograman dan otomasi dalam menyelesaikan tantangan *Capture The Flag*.
 
-### CTF & Linux Wargames
-- **OverTheWire Bandit (Level 0 – Level 33):** Penyelesaian 34 level tantangan *command-line* Linux via SSH — mencakup navigasi file khusus, pencarian metadata (`find`, `grep`, `strings`), *decoding* & dekompresi berlapis (`base64`, ROT13, `xxd`, `gzip`, `bzip2`, `tar`), inspeksi koneksi jaringan & TLS (`nc`, `openssl s_client`), *SUID binary*, otomasi *cronjob* & *brute force* via *shell script*, serta investigasi riwayat repositori Git.
-- **CyLab Security Academy:** Menyelesaikan *learning path* **Python in CTF's** (6/6 modul).
+<details>
+<summary><strong>Lihat Rincian Teknik Penyelesaian OverTheWire Bandit (Level 0 – 33)</strong></summary>
+
+- **Level 0 – 6 (Navigasi & Manipulasi File Khusus):** Membaca file dengan nama karakter khusus (`./-`, spasi, titik tersembunyi `ls -la`), mengidentifikasi tipe file ASCII (`file`), serta mencari file berdasarkan ukuran, *owner*, dan *permission* (`find / -user ... -group ... -size 33c 2>/dev/null`).
+- **Level 7 – 11 (Pemrosesan Teks & Encoding):** Menyaring baris unik dan pola teks (`grep`, `sort | uniq -u`), mengekstrak teks terbaca dari file biner (`strings`), serta melakukan *decoding* **Base64** (`base64 -d`) dan **ROT13** (`tr 'A-Za-z' 'N-ZA-Mn-za-m'`).
+- **Level 12 – 13 (Dekompresi Berlapis & SSH Key):** Mengonversi *hexdump* ke biner (`xxd -r`) diikuti ekstraksi bertahap arsip **gzip**, **bzip2**, dan **tar**, serta autentikasi SSH menggunakan *private key* (`ssh -i`).
+- **Level 14 – 20 (Jaringan, TLS & SUID Privilege Escalation):** Berkomunikasi melalui TCP socket (`nc`) dan koneksi terenkripsi SSL/TLS (`openssl s_client`), membandingkan perbedaan file (`diff`), melewati *restricted shell* via eksekusi perintah SSH jarak jauh, dan menjalankan *SUID binary* (`./bandit20-do`).
+- **Level 21 – 26 (Cronjob Automation & Brute Force Scripting):** Menganalisis skrip *scheduled task* di `/etc/cron.d/`, menghitung *hash* `md5sum`, menulis *shell script* kustom di `/var/spool/bandit24/foo/`, mengotomatiskan *brute-force* 4-digit PIN (0000–9999) melalui `nc`, serta melakukan *shell escape* dari terminal terbatas.
+- **Level 27 – 33 (Investigasi Git & Uppercase Shell):** Mengkloning repositori Git melalui SSH, menelusuri riwayat *commit*, *branch*, dan *tag* (`git log`, `git diff`, `git branch -a`, `git tag`, `git show`), melakukan *push* ke remote repository, serta melewati pembatasan *uppercase shell* menggunakan variabel posisi `$0`.
+
+</details>
+
+---
+
+### Week 03 — Security Testing Tools & Secure Coding *(In Progress)*
+- **Pertemuan 5 — Security Testing Tools *(In Progress)*:** Sedang mempelajari dan mempraktikkan penggunaan *tools* pengujian keamanan web (**Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**) untuk inspeksi lalu lintas HTTP, *directory/parameter fuzzing*, *vulnerability scanning*, dan pemetaan port.
+- **Pertemuan 6 — Secure Coding & Web Security Best Practices *(Upcoming)*:** Penerapan *input validation*, *output encoding*, proteksi CSRF, keamanan *file upload*, *security headers* (CSP, HSTS, X-Frame-Options), *developer checklist*, dan penyusunan **Bug Report**.
 
 ---
 
