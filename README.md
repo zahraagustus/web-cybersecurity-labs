@@ -14,9 +14,9 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 | :--- | :--- | :--- | :---: |
 | **Week 01** | Pertemuan 1 | Fundamental Cybersecurity & Web Security | Completed |
 | **Week 01** | Pertemuan 2 | OWASP Top 10 Overview | Completed |
-| **Week 02** | Pertemuan 3 | Injection Attack (SQLi, XSS, Command Injection) | In Progress |
-| **Week 02** | Pertemuan 4 | Authentication & Session Security | In Progress |
-| **Week 03** | Pertemuan 5 | Security Testing Tools (Burp Suite, ffuf, Nuclei, Nmap) | In Progress |
+| **Week 02** | Pertemuan 3 | Injection Attack (SQLi, XSS, Command Injection) | Completed |
+| **Week 02** | Pertemuan 4 | Authentication & Session Security | Completed |
+| **Week 03** | Pertemuan 5 | Security Testing Tools (Burp Suite, ffuf, Nuclei, Nmap) | Completed |
 | **Week 03** | Pertemuan 6 | Secure Coding, Security Headers & Bug Reporting | In Progress |
 
 <details>
