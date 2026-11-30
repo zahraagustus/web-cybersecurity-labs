@@ -38,7 +38,7 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 ### Week 01 — Web Fundamentals & OWASP Top 10
 - **Setup Lingkungan Lab DVWA (Docker):** Menjalankan kontainer `vulnerables/web-dvwa` pada port `88:80` dengan tingkat keamanan dikonfigurasi ke **Low** sebagai lingkungan simulasi kerentanan dasar.
 - **Analisis HTTP Traffic & Cookie Security:** Inspeksi *Network* dan *Application > Cookies* via Browser DevTools membandingkan **Detik.com** (594 *requests*, status `302`, cookie `_dtma` tanpa `HttpOnly`, header `Access-Control-Allow-Origin: *`) dengan **Wikipedia** (40 *requests*, status `304`, cookie sesi `WMF` dengan atribut `HttpOnly`, header `Cache-Control`).
-- **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta evaluasi insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023** ditinjau dari aspek *CIA Triad*.
+- **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta analisis insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023**.
 
 <details>
 <summary><strong>Lihat Tabel Observasi HTTP DevTools (Pertemuan 1)</strong></summary>
@@ -51,6 +51,19 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 | **Contoh Cookie** | `_dtma` | `GeoIP`, `WMF...` |
 | **Flag `HttpOnly`** | Tidak ditemukan pada `_dtma` | **Ya** (pada cookie sesi `WMF`) |
 | **Header Menarik** | `Access-Control-Allow-Origin: *` | `Cache-Control: private, s-maxage=0, max-age=0, must-revalidate` |
+
+</details>
+
+<details>
+<summary><strong>Lihat Analisis Studi Kasus Kebocoran Data BSI 2023</strong></summary>
+
+- **Objek Studi Kasus:** Insiden kebocoran data & gangguan layanan **PT Bank Syariah Indonesia Tbk (BSI)** pada Mei 2023, dievaluasi secara komparatif berdasarkan laporan media (*CNN Indonesia*, 31 Desember 2023) dan siaran pers resmi perusahaan (10 Mei 2023).
+- **Klaim Data & Dugaan Serangan:** Dilaporkan dugaan eksfiltrasi data sekitar **1,5 TB** dan sekitar **15 juta data pengguna/kredensial** serta data pribadi nasabah, dengan indikasi keterkaitan kelompok *ransomware* **LockBit**.
+- **Dampak CIA Triad & Bisnis:**
+  - **Availability:** Gangguan akses layanan transaksi di cabang, ATM, dan kanal digital berdampak langsung pada kenyamanan serta kelangsungan layanan nasabah.
+  - **Confidentiality:** Risiko penyalahgunaan data pribadi maupun kredensial akses internal/layanan untuk serangan lanjutan atau penipuan.
+  - **Finansial, Reputasi & Hukum:** Potensi biaya pemulihan/mitigasi, tuntutan tebusan dari pihak penyerang, tekanan reputasi publik, serta kewajiban kepatuhan regulasi perlindungan data.
+- **Pemetaan Kategori OWASP Top 10:** Relevan dikaitkan dengan **A07 (Identification and Authentication Failures)** terkait pengelolaan kredensial/autentikasi dan **A05 (Security Misconfiguration)** terkait pengamanan konfigurasi sistem serta pembatasan akses.
 
 </details>
 
