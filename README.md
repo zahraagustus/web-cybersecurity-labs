@@ -1,6 +1,6 @@
 # Web Cybersecurity Labs & CTF Write-ups
 
-Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*), inspeksi lalu lintas HTTP, penyusunan laporan celah keamanan (*bug report*), dan penyelesaian tantangan *Capture The Flag* (CTF) dari program **Bootcamp Cybersecurity for Web Application Security** yang diselenggarakan oleh **Nusacodes** — dikerjakan oleh **Zahra Agustina**.
+Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*), inspeksi lalu lintas HTTP, penyusunan laporan celah keamanan (*bug report*), dan penyelesaian tantangan *Capture The Flag* (CTF) dari program **Bootcamp Cybersecurity for Web Application Security** yang diselenggarakan oleh **Nusacodes**.
 
 ---
 
