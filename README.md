@@ -7,6 +7,7 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 ![Environment](https://img.shields.io/badge/Lab-DVWA%20%7C%20Kali%20Linux-green)
 
 ---
+
 <details>
 <summary><strong>Lihat Detail Materi Silabus (Week 01 – Week 03)</strong></summary>
 
@@ -85,51 +86,8 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 
 | Kategori | Tools & Tautan Resmi | Kegunaan Utama |
 | :--- | :--- | :--- |
-| **Web Proxy & Inspection** | [Burp Suite Community](https://portswigger.net/burp/communitydownload) · [FoxyProxy](https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp) | Intersepsi, inspeksi, dan modifikasi lalu lintas HTTP/HTTPS |
-| **Recon & Exploitation** | [Nmap](https://nmap.org/download.html) · [ffuf](https://github.com/ffuf/ffuf/releases) · [Nuclei](https://github.com/projectdiscovery/nuclei/releases) · [SQLMap](https://sqlmap.org/) | Pemindaian port, *fuzzing* direktori/parameter, *vulnerability scanning*, dan injeksi SQL |
-| **Target Lab & OS** | [DVWA (GitHub)](https://github.com/digininja/DVWA) · [DVWA VM](https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/) · [Kali Linux](https://www.kali.org/get-kali/) | Lingkungan target aplikasi rentan dan sistem operasi pengujian |
+| **Web Proxy & Inspection** | [Burp Suite Community](https://portswigger.net/burp/communitydownload) · [FoxyProxy](https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp) · Browser DevTools | Intersepsi, inspeksi *HTTP request/response headers*, status kode, *cookie*, dan modifikasi lalu lintas HTTP/HTTPS |
+| **Recon & Exploitation** | [Nmap](https://nmap.org/download.html) · [ffuf](https://github.com/ffuf/ffuf/releases) · [Nuclei](https://github.com/projectdiscovery/nuclei/releases) · [SQLMap](https://sqlmap.org/) | Pemindaian port/layanan, *directory/parameter fuzzing*, *vulnerability scanning* berbasis template, dan injeksi SQL |
+| **Target Lab & OS** | [DVWA (GitHub)](https://github.com/digininja/DVWA) · [DVWA VM](https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/) · [Kali Linux](https://www.kali.org/get-kali/) · Docker (`vulnerables/web-dvwa`) | Menjalankan lingkungan target aplikasi web rentan secara terisolasi dan sistem operasi pengujian |
 | **Virtualisasi & Password** | [VirtualBox](https://www.virtualbox.org/wiki/Downloads) · [VMware](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) · [Hashcat](https://hashcat.net/hashcat/) · [John the Ripper](https://www.openwall.com/john/) | Virtualisasi lab terisolasi dan pengujian kekuatan kredensial/*hash* |
-| **Utilitas & Wordlist** | [CyberChef](https://gchq.github.io/CyberChef/) · [VS Code](https://code.visualstudio.com/download) · [SecLists (`rockyou.txt`)](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz) | *Encoding/decoding* berbasis web, editor skrip, dan *wordlist* simulasi autentikasi |
-
----
-
-| Kategori | Tools / Platform | Fungsi dalam Praktik |
-| :--- | :--- | :--- |
-| **Web Proxy & Inspection** | **Browser Developer Tools**, **Burp Suite Community Edition**, **FoxyProxy** | Menganalisis *HTTP request/response headers*, *status codes*, atribut *cookies*, serta mencegat dan memodifikasi lalu lintas HTTP/HTTPS di browser. |
-| **Vulnerability & Recon** | **Nmap**, **ffuf**, **Nuclei**, **SQLMap** | Pemindaian port dan layanan jaringan, *directory/parameter fuzzing*, pemindaian kerentanan berbasis template, serta otomatisasi pengujian *SQL Injection*. |
-| **Target Lab & OS** | **Docker (`vulnerables/web-dvwa`)**, **Kali Linux**, **Windows PowerShell / CMD** | Menjalankan lingkungan aplikasi web rentan secara terisolasi, eksekusi *command-line* Linux, serta manajemen kontainer dan utilitas keamanan. |
-| **Utilities & Wordlists** | **CyberChef**, **Visual Studio Code**, **SecLists (`rockyou.txt`)** | *Encoding/decoding* dan analisis format data berbasis web, penyuntingan skrip/dokumentasi, serta *wordlist* untuk simulasi pengujian autentikasi di lab. |
-
-## Tools & Lingkungan Praktik
-
-### A. Software Wajib / Utama
-| Tool | Fungsi dalam Praktik | Tautan Resmi / Unduhan |
-| :--- | :--- | :--- |
-| **FoxyProxy Chrome** | Mengatur profil *proxy* browser secara cepat saat mengarahkan lalu lintas ke *proxy* pengujian. | https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp |
-| **Burp Suite Community Edition** | *Web proxy* untuk intersepsi, inspeksi, dan modifikasi permintaan HTTP/HTTPS. | https://portswigger.net/burp/communitydownload |
-| **DVWA VM (VulnHub)** | *Virtual machine* target latihan aplikasi web rentan berbasis DVWA. | https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/ |
-| **Nmap** | *Network & port scanner* untuk pemetaan layanan dan port terbuka pada target. | https://nmap.org/download.html |
-| **SQLMap** | Alat otomatisasi deteksi dan pengujian kerentanan *SQL Injection*. | https://sqlmap.org/ |
-| **ffuf** | *Fast web fuzzer* untuk *directory*, *file*, dan *parameter discovery*. | https://github.com/ffuf/ffuf/releases |
-| **Nuclei** | Pemindai kerentanan aplikasi dan infrastruktur berbasis *template*. | https://github.com/projectdiscovery/nuclei/releases |
-| **Visual Studio Code** | *Code editor* untuk penulisan skrip eksploitasi, konfigurasi, dan dokumentasi lab. | https://code.visualstudio.com/download |
-
-### B. Software Opsional & Virtualisasi
-| Tool | Fungsi dalam Praktik | Tautan Resmi / Unduhan |
-| :--- | :--- | :--- |
-| **VirtualBox** | *Hypervisor* open-source untuk menjalankan *virtual machine* lab. | https://www.virtualbox.org/wiki/Downloads |
-| **VMware Workstation** | *Hypervisor* desktop untuk menjalankan lingkungan lab terisolasi. | https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion |
-| **Hashcat** | Alat pemulihan dan pengujian kekuatan *hash* password berbasis CPU/GPU. | https://hashcat.net/hashcat/ |
-| **John the Ripper** | Alat *password auditing* dan pengujian kekuatan kredensial. | https://www.openwall.com/john/ |
-
-### C. Target Lab, Sistem Operasi & Wordlists
-| Resource | Fungsi dalam Praktik | Tautan Resmi / Unduhan |
-| :--- | :--- | :--- |
-| **DVWA (GitHub / Docker `vulnerables/web-dvwa`)** | Kode sumber dan *image* kontainer resmi Damn Vulnerable Web Application. | https://github.com/digininja/DVWA |
-| **Kali Linux** | Sistem operasi berbasis Debian untuk *security testing* dan utilitas *command-line*. | https://www.kali.org/get-kali/ |
-| **SecLists (`rockyou.txt.tar.gz`)** | Koleksi *wordlist* keamanan untuk simulasi pengujian autentikasi di lingkungan lab. | https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz |
-
-### D. Tools Berbasis Web (Tanpa Instalasi)
-| Tool | Fungsi dalam Praktik | Tautan Akses |
-| :--- | :--- | :--- |
-| **CyberChef** | Utilitas berbasis web untuk *encoding/decoding*, *hashing*, kompresi, dan analisis format data. | https://gchq.github.io/CyberChef/ |
+| **Utilitas & Wordlist** | [CyberChef](https://gchq.github.io/CyberChef/) · [VS Code](https://code.visualstudio.com/download) · [SecLists (`rockyou.txt`)](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz) | *Encoding/decoding* berbasis web, editor skrip/dokumentasi, dan *wordlist* simulasi autentikasi di lab |
