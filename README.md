@@ -8,16 +8,31 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 
 ---
 
-## Ringkasan Progres Kurikulum
+## Tools & Lingkungan Praktik
 
-| Week | Pertemuan | Topik & Fokus Tugas | Status |
-| :--- | :--- | :--- | :---: |
-| **Week 01** | Pertemuan 1 | Fundamental Cybersecurity & Web Security (DVWA Setup, HTTP/Cookie DevTools, Studi Kasus BSI) | Completed |
-| **Week 01** | Pertemuan 2 | OWASP Top 10 Overview (Mapping DVWA, Global Breach & Analisis Komparatif BSI 2023) | Completed |
-| **Week 02** | Pertemuan 3 | Injection Attack & Linux Wargame Challenge (**OverTheWire Bandit Level 0 – 33**) | Completed |
-| **Week 02** | Pertemuan 4 | Authentication, Session Security & Hunting Flag (**CyLab Security Academy**) | Completed |
-| **Week 03** | Pertemuan 5 | Security Testing Tools (**Burp Suite**, **ffuf**, **Nuclei**, **Nmap**) | In Progress |
-| **Week 03** | Pertemuan 6 | Secure Coding, Security Headers & Bug Reporting | In Progress |
+### A. Software Wajib / Utama
+* **FoxyProxy Chrome** — Mengatur *proxy* browser secara cepat saat mengarahkan lalu lintas ke *proxy* pengujian: https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp
+* **Burp Suite Community Edition** — *Web proxy* dan alat pengujian keamanan aplikasi web: https://portswigger.net/burp/communitydownload
+* **DVWA VM (VulnHub)** — *Virtual machine* target latihan aplikasi web rentan: https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/
+* **Nmap** — *Network & port scanner* untuk identifikasi layanan terbuka: https://nmap.org/download.html
+* **SQLMap** — Otomatisasi deteksi dan pengujian *SQL Injection*: https://sqlmap.org/
+* **ffuf** — *Fast web fuzzer* untuk *directory/file/parameter discovery*: https://github.com/ffuf/ffuf/releases
+* **Nuclei** — *Vulnerability scanner* berbasis *template*: https://github.com/projectdiscovery/nuclei/releases
+* **Visual Studio Code** — *Code editor* untuk penulisan skrip, konfigurasi, dan dokumentasi: https://code.visualstudio.com/download
+
+### B. Software Opsional & Virtualisasi
+* **VirtualBox** — *Hypervisor* untuk menjalankan VM lab/sistem operasi: https://www.virtualbox.org/wiki/Downloads
+* **VMware Workstation** — Alternatif *hypervisor* desktop untuk *virtual machine*: https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion
+* **Hashcat** — *Password recovery/cracking tool* berbasis GPU/CPU: https://hashcat.net/hashcat/
+* **John the Ripper** — *Password auditing & cracking tool*: https://www.openwall.com/john/
+
+### C. Target Lab, OS & Wordlists
+* **DVWA (GitHub / Docker `vulnerables/web-dvwa`)** — Repositori resmi Damn Vulnerable Web Application untuk *deployment* lokal/Docker: https://github.com/digininja/DVWA
+* **Kali Linux** — Distribusi Linux untuk *security testing* dan *command-line* lab: https://www.kali.org/get-kali/
+* **SecLists (`rockyou.txt.tar.gz`)** — Kumpulan *wordlist* keamanan (termasuk `rockyou.txt` untuk simulasi *brute force* di lab): https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz
+
+### D. Tools Berbasis Web (Tanpa Instalasi)
+* **CyberChef** — *Swiss army knife* berbasis web untuk *encoding/decoding*, *hashing*, dan analisis data: https://gchq.github.io/CyberChef/
 
 <details>
 <summary><strong>Lihat Detail Materi Silabus (Week 01 – Week 03)</strong></summary>
