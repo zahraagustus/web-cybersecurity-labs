@@ -1,4 +1,4 @@
-# Web Cybersecurity Labs & CTF Write-ups
+# Bootcamp Cybersecurity November 2026
 
 Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*), inspeksi lalu lintas HTTP, penyusunan laporan celah keamanan (*bug report*), dan penyelesaian tantangan *Capture The Flag* (CTF) dari program **Bootcamp Cybersecurity for Web Application Security** yang diselenggarakan oleh **Nusacodes**.
 
@@ -25,14 +25,14 @@ Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*)
      * Melakukan autentikasi awal (`admin`) dan menurunkan tingkat keamanan (**DVWA Security**) dari *Impossible* menjadi **Low**.
   2. **Inspeksi HTTP Traffic & Cookie Security (Browser DevTools):**
 
-| Parameter Observasi | Website 1: Detik.com | Website 2: Wikipedia (`id.wikipedia.org`) |
-| :--- | :--- | :--- |
-| **Protokol** | HTTPS | HTTPS |
-| **Total Requests (Refresh)** | 594 requests | 40 requests |
-| **Contoh Status Code** | `302` (Redirect) | `304` (Not Modified) |
-| **Contoh Cookie** | `_dtma` | `GeoIP`, `WMF...` |
-| **Flag `HttpOnly` pada Session Cookie** | Tidak ditemukan pada cookie yang diamati (`_dtma` tidak memiliki flag `HttpOnly`) | **Ya** — terdapat atribut `HttpOnly` pada cookie sesi berawalan `WMF` |
-| **Header Respons Menarik** | `Access-Control-Allow-Origin: *` | `Cache-Control: private, s-maxage=0, max-age=0, must-revalidate` |
+     | Parameter Observasi | Website 1: Detik.com | Website 2: Wikipedia (`id.wikipedia.org`) |
+     | :--- | :--- | :--- |
+     | **Protokol** | HTTPS | HTTPS |
+     | **Total Requests (Refresh)** | 594 requests | 40 requests |
+     | **Contoh Status Code** | `302` (Redirect) | `304` (Not Modified) |
+     | **Contoh Cookie** | `_dtma` | `GeoIP`, `WMF...` |
+     | **Flag `HttpOnly` pada Session Cookie** | Tidak ditemukan pada cookie yang diamati (`_dtma` tidak memiliki flag `HttpOnly`) | **Ya** — terdapat atribut `HttpOnly` pada cookie sesi berawalan `WMF` |
+     | **Header Respons Menarik** | `Access-Control-Allow-Origin: *` | `Cache-Control: private, s-maxage=0, max-age=0, must-revalidate` |
 
      * *Catatan:* Perbedaan jumlah permintaan (**594** vs **40 requests**) dipengaruhi aset pihak ketiga serta mekanisme *caching* (`304 Not Modified`), sedangkan atribut **`HttpOnly`** melindungi cookie sesi dari akses JavaScript di sisi klien (*mitigasi pencurian sesi via XSS*).
   3. **Ringkasan Konsep Fundamental:** *CIA Triad* (*Confidentiality*, *Integrity*, *Availability*), arsitektur 3 lapis (*Client*, *Server*, *Database*), metode login `POST`, status `404`, pengenal sesi `PHPSESSID`, *Attack Surface*, dan tahap awal serangan (*Reconnaissance*).
