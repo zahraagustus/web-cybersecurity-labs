@@ -1,137 +1,71 @@
-# Bootcamp Cybersecurity November 2026
+# Bootcamp Cybersecurity — Web Application Security
 
-Dokumentasi praktik keamanan aplikasi web, pengujian kerentanan (*OWASP Top 10*), inspeksi lalu lintas HTTP, penyusunan laporan celah keamanan (*bug report*), dan penyelesaian tantangan *Capture The Flag* (CTF) dari program **Bootcamp Cybersecurity for Web Application Security** yang diselenggarakan oleh **Nusacodes**.
+Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), dan *write-up* CTF dari program **Bootcamp Cybersecurity for Web Application Security** oleh **Nusacodes** (November 2026) — **Zahra Agustina**.
 
----
-
-## Kurikulum & Dokumentasi Lab
-
-### Week 01
-
-#### Pertemuan 1: Fundamental Cybersecurity & Web Security
-* **Materi Silabus:**
-  * Pengantar *Cybersecurity* & *landscape* serangan siber saat ini
-  * Konsep *CIA Triad* (*Confidentiality*, *Integrity*, *Availability*)
-  * Cara *hacker* menyerang *website*
-  * Struktur dasar *web application* (*Client*, *Server*, *Database*)
-  * Konsep *Attack Surface*
-* **Dokumentasi Praktik & Hasil Lab:**
-  1. **Setup Lingkungan Lab DVWA (Docker):**
-     * Mengunduh dan menjalankan kontainer resmi `vulnerables/web-dvwa` melalui Windows Command Prompt dengan *port mapping* `88:80`:
-       ```bash
-       docker pull vulnerables/web-dvwa
-       docker run --rm -it -p 88:80 vulnerables/web-dvwa
-       ```
-     * Melakukan autentikasi awal (`admin`) dan menurunkan tingkat keamanan (**DVWA Security**) dari *Impossible* menjadi **Low**.
-  2. **Inspeksi HTTP Traffic & Cookie Security (Browser DevTools):**
-
-     | Parameter Observasi | Website 1: Detik.com | Website 2: Wikipedia (`id.wikipedia.org`) |
-     | :--- | :--- | :--- |
-     | **Protokol** | HTTPS | HTTPS |
-     | **Total Requests (Refresh)** | 594 requests | 40 requests |
-     | **Contoh Status Code** | `302` (Redirect) | `304` (Not Modified) |
-     | **Contoh Cookie** | `_dtma` | `GeoIP`, `WMF...` |
-     | **Flag `HttpOnly` pada Session Cookie** | Tidak ditemukan pada cookie yang diamati (`_dtma` tidak memiliki flag `HttpOnly`) | **Ya** — terdapat atribut `HttpOnly` pada cookie sesi berawalan `WMF` |
-     | **Header Respons Menarik** | `Access-Control-Allow-Origin: *` | `Cache-Control: private, s-maxage=0, max-age=0, must-revalidate` |
-
-     * *Catatan:* Perbedaan jumlah permintaan (**594** vs **40 requests**) dipengaruhi aset pihak ketiga serta mekanisme *caching* (`304 Not Modified`), sedangkan atribut **`HttpOnly`** melindungi cookie sesi dari akses JavaScript di sisi klien (*mitigasi pencurian sesi via XSS*).
-  3. **Ringkasan Konsep Fundamental:** *CIA Triad* (*Confidentiality*, *Integrity*, *Availability*), arsitektur 3 lapis (*Client*, *Server*, *Database*), metode login `POST`, status `404`, pengenal sesi `PHPSESSID`, *Attack Surface*, dan tahap awal serangan (*Reconnaissance*).
-  4. **Studi Kasus Awal — Kebocoran Data Bank Syariah Indonesia (BSI) 2023:** Analisis dugaan eksfiltrasi data (~1,5 TB dan 15 juta data pengguna/kredensial) serta indikasi serangan *ransomware* LockBit ditinjau dari aspek *Availability* layanan transaksi, *Confidentiality* data pribadi, serta dampak finansial, reputasi, dan kepatuhan hukum ([CNN Indonesia](https://www.cnnindonesia.com/teknologi/20231231054937-192-1043657/daftar-dugaan-kebocoran-data-2023-termasuk-data-pemilih-dan-bank)).
-
-#### Pertemuan 2: OWASP Top 10 Overview
-* **Materi Silabus:**
-  * *Broken Access Control*
-  * *Cryptographic Failures*
-  * *Injection*
-  * *Insecure Design*
-  * *Security Misconfiguration*
-  * *Vulnerable Components*
-  * *Identification & Authentication Failures*
-  * *Software & Data Integrity Failures*
-  * *Security Logging Failures*
-  * *Server Side Request Forgery (SSRF)*
-* **Dokumentasi Praktik & Hasil Lab:**
-  * Pemetaan *input vector* dan hipotesis kerentanan 9 modul DVWA (*Brute Force*, *Command Injection*, *CSRF*, *File Inclusion*, *SQL Injection*, *SQL Injection Blind*, *File Upload*, *XSS Reflected*, *XSS Stored*) ke kategori **OWASP Top 10**.
-  * Pemetaan studi kasus *breach* global serta evaluasi lanjutan insiden kebocoran data BSI 2023.
+![Focus](https://img.shields.io/badge/Focus-Web%20Application%20Security-blue)
+![Standard](https://img.shields.io/badge/Standard-OWASP%20Top%2010-red)
+![Environment](https://img.shields.io/badge/Lab-DVWA%20%7C%20Kali%20Linux-green)
 
 ---
 
-### Week 02
+## Ringkasan Progres Kurikulum
 
-#### Pertemuan 3: Injection Attack (SQL Injection, XSS, Command Injection)
-* **Materi Silabus:**
-  * *SQL Injection*
-  * *Cross Site Scripting (XSS)* — *Stored XSS*, *Reflected XSS*, *DOM XSS*
-  * *Command Injection*
-  * Cara *hacker* mengeksploitasi *input form*
-  * Pengenalan *Tools* **SQLMap** (`sqlpash` + ekstensi)
+| Week | Pertemuan | Topik Utama | Status |
+| :--- | :--- | :--- | :---: |
+| **Week 01** | Pertemuan 1 | Fundamental Cybersecurity & Web Security | Completed |
+| **Week 01** | Pertemuan 2 | OWASP Top 10 Overview | Completed |
+| **Week 02** | Pertemuan 3 | Injection Attack (SQLi, XSS, Command Injection) | In Progress |
+| **Week 02** | Pertemuan 4 | Authentication & Session Security | In Progress |
+| **Week 03** | Pertemuan 5 | Security Testing Tools (Burp Suite, ffuf, Nuclei, Nmap) | In Progress |
+| **Week 03** | Pertemuan 6 | Secure Coding, Security Headers & Bug Reporting | In Progress |
 
-#### Pertemuan 4: Authentication & Session Security
-* **Materi Silabus:**
-  * Cara kerja *authentication*
-  * *Password attack* — *Brute force (DB)*, *Credential stuffing*
-  * *Session hijacking*
-  * *Cookie security*
-  * Implementasi *Multi Factor Authentication*
+<details>
+<summary><strong>Lihat Detail Materi Silabus (Week 01 – Week 03)</strong></summary>
 
----
+* **Pertemuan 1 — Fundamental Cybersecurity & Web Security:** Pengantar Cybersecurity, lanskap serangan siber, CIA Triad (*Confidentiality, Integrity, Availability*), alur serangan web, arsitektur aplikasi (*Client, Server, Database*), dan *Attack Surface*.
+* **Pertemuan 2 — OWASP Top 10 Overview:** *Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable Components, Identification & Authentication Failures, Software & Data Integrity Failures, Security Logging Failures,* dan *SSRF*.
+* **Pertemuan 3 — Injection Attack:** *SQL Injection, Cross-Site Scripting (Stored, Reflected, DOM XSS), Command Injection,* eksploitasi *input form*, dan pengenalan **SQLMap**.
+* **Pertemuan 4 — Authentication & Session Security:** Mekanisme autentikasi, *password attack* (*brute force, credential stuffing*), *session hijacking*, *cookie security*, dan *Multi-Factor Authentication (MFA)*.
+* **Pertemuan 5 — Security Testing Tools:** Praktik penggunaan **Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**.
+* **Pertemuan 6 — Secure Coding & Best Practices:** *Input validation, output encoding, CSRF protection, file upload security, security headers (CSP, HSTS, X-Frame-Options), developer checklist,* dan penyusunan **Bug Report**.
 
-### Week 03
-
-#### Pertemuan 5: Security Testing Tools
-* **Materi Silabus:**
-  * Pengenalan *tools*: **Burp Suite**, **ffuf**, **Nuclei**, **Nmap**
-
-#### Pertemuan 6: Secure Coding & Web Security Best Practices
-* **Materi Silabus:**
-  * *Secure coding principles*
-  * *Input validation* & *output encoding*
-  * *CSRF protection* & *file upload security*
-  * *Security headers* (*Content Security Policy*, *HSTS*, *X-Frame-Options*)
-  * *Checklist* keamanan *web developer* & menyusun **Laporan Bug**
+</details>
 
 ---
 
-## Praktik CTF & Linux Wargames
-* **OverTheWire Bandit (Level 0 – Level 33):** Penyelesaian tantangan *command-line* Linux via SSH (navigasi & file khusus, `find`/`grep`/`strings`, `base64`/ROT13/`xxd`/arsip kompresi, `nc`/`openssl s_client`, *SUID*, *cronjob*/MD5, *shell scripting*, serta investigasi Git).
-* **CyLab Security Academy:** Penyelesaian *learning path* **Python in CTF's** (6/6 modul).
+## Dokumentasi Lab & Studi Kasus
+
+### Week 01 — Web Fundamentals & OWASP Top 10
+* **Setup Lingkungan Lab DVWA (Docker):** Menjalankan kontainer `vulnerables/web-dvwa` pada port `88:80` dengan tingkat keamanan dikonfigurasi ke **Low** sebagai lingkungan simulasi kerentanan dasar.
+* **Analisis HTTP Traffic & Cookie Security:** Inspeksi *Network* dan *Application > Cookies* via Browser DevTools membandingkan **Detik.com** (594 *requests*, status `302`, cookie `_dtma` tanpa `HttpOnly`, header `Access-Control-Allow-Origin: *`) dengan **Wikipedia** (40 *requests*, status `304`, cookie sesi `WMF` dengan atribut `HttpOnly`, header `Cache-Control`).
+* **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta evaluasi insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023** ditinjau dari aspek *CIA Triad*.
+
+<details>
+<summary><strong>Lihat Tabel Observasi HTTP DevTools (Pertemuan 1)</strong></summary>
+
+| Parameter Observasi | Detik.com | Wikipedia (`id.wikipedia.org`) |
+| :--- | :--- | :--- |
+| **Protokol** | HTTPS | HTTPS |
+| **Total Requests (Refresh)** | 594 requests | 40 requests |
+| **Contoh Status Code** | `302` (Redirect) | `304` (Not Modified) |
+| **Contoh Cookie** | `_dtma` | `GeoIP`, `WMF...` |
+| **Flag `HttpOnly`** | Tidak ditemukan pada `_dtma` | **Ya** (pada cookie sesi `WMF`) |
+| **Header Menarik** | `Access-Control-Allow-Origin: *` | `Cache-Control: private, s-maxage=0, max-age=0, must-revalidate` |
+
+</details>
+
+### CTF & Linux Wargames
+* **OverTheWire Bandit (Level 0 – Level 33):** Penyelesaian 34 level tantangan *command-line* Linux via SSH — mencakup navigasi file khusus, pencarian metadata (`find`, `grep`, `strings`), *decoding* & dekompresi berlapis (`base64`, ROT13, `xxd`, `gzip`, `bzip2`, `tar`), inspeksi koneksi jaringan & TLS (`nc`, `openssl s_client`), *SUID binary*, otomasi *cronjob* & *brute force* via *shell script*, serta investigasi riwayat repositori Git.
+* **CyLab Security Academy:** Menyelesaikan *learning path* **Python in CTF's** (6/6 modul).
 
 ---
 
-## Tools & Lingkungan Praktik
+## Tools & Resources
 
-### A. Software Wajib Install
-| Tool | Link Resmi / Unduhan |
-| :--- | :--- |
-| **FoxyProxy Chrome** | https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp |
-| **Burp Suite Community Edition** | https://portswigger.net/burp/communitydownload |
-| **DVWA VM** | https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/ |
-| **Nmap** | https://nmap.org/download.html |
-| **SQLMap** | https://sqlmap.org/ |
-| **ffuf** | https://github.com/ffuf/ffuf/releases |
-| **Nuclei** | https://github.com/projectdiscovery/nuclei/releases |
-| **Visual Studio Code** | https://code.visualstudio.com/download |
-
-### B. Software Opsional
-| Tool | Link Resmi / Unduhan |
-| :--- | :--- |
-| **VirtualBox** | https://www.virtualbox.org/wiki/Downloads |
-| **VMware Workstation** | https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion |
-| **Hashcat** | https://hashcat.net/hashcat/ |
-| **John the Ripper** | https://www.openwall.com/john/ |
-
-### C. Vulnerable Web App (Target Praktek via Docker) & OS
-| Resource | Link Resmi / Unduhan |
-| :--- | :--- |
-| **DVWA** | https://github.com/digininja/DVWA |
-| **Kali Linux** | https://www.kali.org/get-kali/ |
-
-### D. Tools Berbasis Web (Tidak Perlu Install)
-| Tool | Link Akses |
-| :--- | :--- |
-| **CyberChef** | https://gchq.github.io/CyberChef/ |
-
-### E. File / Resource Pendukung
-| Resource | Link Resmi / Unduhan |
-| :--- | :--- |
-| **Wordlist `rockyou.txt` (untuk demo brute force)** | https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz |
+| Kategori | Tools & Tautan Resmi | Kegunaan Utama |
+| :--- | :--- | :--- |
+| **Web Proxy & Inspection** | [Burp Suite Community](https://portswigger.net/burp/communitydownload) · [FoxyProxy](https://chromewebstore.google.com/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp) | Intersepsi, inspeksi, dan modifikasi lalu lintas HTTP/HTTPS |
+| **Recon & Exploitation** | [Nmap](https://nmap.org/download.html) · [ffuf](https://github.com/ffuf/ffuf/releases) · [Nuclei](https://github.com/projectdiscovery/nuclei/releases) · [SQLMap](https://sqlmap.org/) | Pemindaian port, *fuzzing* direktori/parameter, *vulnerability scanning*, dan injeksi SQL |
+| **Target Lab & OS** | [DVWA (GitHub)](https://github.com/digininja/DVWA) · [DVWA VM](https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/) · [Kali Linux](https://www.kali.org/get-kali/) | Lingkungan target aplikasi rentan dan sistem operasi pengujian |
+| **Virtualisasi & Password** | [VirtualBox](https://www.virtualbox.org/wiki/Downloads) · [VMware](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) · [Hashcat](https://hashcat.net/hashcat/) · [John the Ripper](https://www.openwall.com/john/) | Virtualisasi lab terisolasi dan pengujian kekuatan kredensial/*hash* |
+| **Utilitas & Wordlist** | [CyberChef](https://gchq.github.io/CyberChef/) · [VS Code](https://code.visualstudio.com/download) · [SecLists (`rockyou.txt`)](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz) | *Encoding/decoding* berbasis web, editor skrip, dan *wordlist* simulasi autentikasi |
