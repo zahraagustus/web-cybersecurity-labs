@@ -22,12 +22,12 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 <details>
 <summary><strong>Lihat Detail Materi Silabus (Week 01 – Week 03)</strong></summary>
 
-* **Pertemuan 1 — Fundamental Cybersecurity & Web Security:** Pengantar Cybersecurity, lanskap serangan siber, CIA Triad (*Confidentiality, Integrity, Availability*), alur serangan web, arsitektur aplikasi (*Client, Server, Database*), dan *Attack Surface*.
-* **Pertemuan 2 — OWASP Top 10 Overview:** *Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable Components, Identification & Authentication Failures, Software & Data Integrity Failures, Security Logging Failures,* dan *SSRF*.
-* **Pertemuan 3 — Injection Attack:** *SQL Injection, Cross-Site Scripting (Stored, Reflected, DOM XSS), Command Injection,* eksploitasi *input form*, dan pengenalan **SQLMap**.
-* **Pertemuan 4 — Authentication & Session Security:** Mekanisme autentikasi, *password attack* (*brute force, credential stuffing*), *session hijacking*, *cookie security*, dan *Multi-Factor Authentication (MFA)*.
-* **Pertemuan 5 — Security Testing Tools:** Praktik penggunaan **Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**.
-* **Pertemuan 6 — Secure Coding & Best Practices:** *Input validation, output encoding, CSRF protection, file upload security, security headers (CSP, HSTS, X-Frame-Options), developer checklist,* dan penyusunan **Bug Report**.
+- **Pertemuan 1 — Fundamental Cybersecurity & Web Security:** Pengantar Cybersecurity, lanskap serangan siber, CIA Triad (*Confidentiality, Integrity, Availability*), alur serangan web, arsitektur aplikasi (*Client, Server, Database*), dan *Attack Surface*.
+- **Pertemuan 2 — OWASP Top 10 Overview:** *Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable Components, Identification & Authentication Failures, Software & Data Integrity Failures, Security Logging Failures,* dan *SSRF*.
+- **Pertemuan 3 — Injection Attack:** *SQL Injection, Cross-Site Scripting (Stored, Reflected, DOM XSS), Command Injection,* eksploitasi *input form*, dan pengenalan **SQLMap**.
+- **Pertemuan 4 — Authentication & Session Security:** Mekanisme autentikasi, *password attack* (*brute force, credential stuffing*), *session hijacking*, *cookie security*, dan *Multi-Factor Authentication (MFA)*.
+- **Pertemuan 5 — Security Testing Tools:** Praktik penggunaan **Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**.
+- **Pertemuan 6 — Secure Coding & Best Practices:** *Input validation, output encoding, CSRF protection, file upload security, security headers (CSP, HSTS, X-Frame-Options), developer checklist,* dan penyusunan **Bug Report**.
 
 </details>
 
@@ -36,9 +36,9 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 ## Dokumentasi Lab & Studi Kasus
 
 ### Week 01 — Web Fundamentals & OWASP Top 10
-* **Setup Lingkungan Lab DVWA (Docker):** Menjalankan kontainer `vulnerables/web-dvwa` pada port `88:80` dengan tingkat keamanan dikonfigurasi ke **Low** sebagai lingkungan simulasi kerentanan dasar.
-* **Analisis HTTP Traffic & Cookie Security:** Inspeksi *Network* dan *Application > Cookies* via Browser DevTools membandingkan **Detik.com** (594 *requests*, status `302`, cookie `_dtma` tanpa `HttpOnly`, header `Access-Control-Allow-Origin: *`) dengan **Wikipedia** (40 *requests*, status `304`, cookie sesi `WMF` dengan atribut `HttpOnly`, header `Cache-Control`).
-* **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta evaluasi insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023** ditinjau dari aspek *CIA Triad*.
+- **Setup Lingkungan Lab DVWA (Docker):** Menjalankan kontainer `vulnerables/web-dvwa` pada port `88:80` dengan tingkat keamanan dikonfigurasi ke **Low** sebagai lingkungan simulasi kerentanan dasar.
+- **Analisis HTTP Traffic & Cookie Security:** Inspeksi *Network* dan *Application > Cookies* via Browser DevTools membandingkan **Detik.com** (594 *requests*, status `302`, cookie `_dtma` tanpa `HttpOnly`, header `Access-Control-Allow-Origin: *`) dengan **Wikipedia** (40 *requests*, status `304`, cookie sesi `WMF` dengan atribut `HttpOnly`, header `Cache-Control`).
+- **Pemetaan OWASP Top 10 & Studi Kasus Insiden:** Pemetaan 9 modul DVWA ke kategori **OWASP Top 10**, analisis *breach* global (*Equifax, Facebook, Capital One, Heartland, Marriott*), serta evaluasi insiden kebocoran data **Bank Syariah Indonesia (BSI) 2023** ditinjau dari aspek *CIA Triad*.
 
 <details>
 <summary><strong>Lihat Tabel Observasi HTTP DevTools (Pertemuan 1)</strong></summary>
@@ -54,9 +54,17 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 
 </details>
 
+### Week 02 — Injection, Authentication & Session Security
+- **Pertemuan 3 (Injection Attack):** Praktik pengujian dan eksploitasi celah injeksi pada aplikasi web (*SQL Injection*, *Cross-Site Scripting* / XSS, dan *Command Injection*) serta otomatisasi pengujian dengan **SQLMap**.
+- **Pertemuan 4 (Authentication & Session Security):** Analisis alur autentikasi, *password attack*, *session hijacking*, keamanan *cookie*, dan penerapan *Multi-Factor Authentication* (MFA).
+
+### Week 03 — Security Testing Tools & Secure Coding
+- **Pertemuan 5 (Security Testing Tools):** Praktik penggunaan *security testing tools* (**Burp Suite**, **ffuf**, **Nuclei**, dan **Nmap**) di lingkungan *command-line* dan lab lokal.
+- **Pertemuan 6 (Secure Coding & Best Practices):** *Upcoming* — *input validation*, *output encoding*, proteksi CSRF, keamanan *file upload*, *security headers*, *developer checklist*, dan penyusunan **Bug Report**.
+
 ### CTF & Linux Wargames
-* **OverTheWire Bandit (Level 0 – Level 33):** Penyelesaian 34 level tantangan *command-line* Linux via SSH — mencakup navigasi file khusus, pencarian metadata (`find`, `grep`, `strings`), *decoding* & dekompresi berlapis (`base64`, ROT13, `xxd`, `gzip`, `bzip2`, `tar`), inspeksi koneksi jaringan & TLS (`nc`, `openssl s_client`), *SUID binary*, otomasi *cronjob* & *brute force* via *shell script*, serta investigasi riwayat repositori Git.
-* **CyLab Security Academy:** Menyelesaikan *learning path* **Python in CTF's** (6/6 modul).
+- **OverTheWire Bandit (Level 0 – Level 33):** Penyelesaian 34 level tantangan *command-line* Linux via SSH — mencakup navigasi file khusus, pencarian metadata (`find`, `grep`, `strings`), *decoding* & dekompresi berlapis (`base64`, ROT13, `xxd`, `gzip`, `bzip2`, `tar`), inspeksi koneksi jaringan & TLS (`nc`, `openssl s_client`), *SUID binary*, otomasi *cronjob* & *brute force* via *shell script*, serta investigasi riwayat repositori Git.
+- **CyLab Security Academy:** Menyelesaikan *learning path* **Python in CTF's** (6/6 modul).
 
 ---
 
