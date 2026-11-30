@@ -102,3 +102,12 @@ Dokumentasi pembelajaran, pengujian kerentanan aplikasi web (*OWASP Top 10*), da
 | **Target Lab & OS** | [DVWA (GitHub)](https://github.com/digininja/DVWA) · [DVWA VM](https://www.vulnhub.com/entry/damn-vulnerable-web-application-dvwa-107,43/) · [Kali Linux](https://www.kali.org/get-kali/) | Lingkungan target aplikasi rentan dan sistem operasi pengujian |
 | **Virtualisasi & Password** | [VirtualBox](https://www.virtualbox.org/wiki/Downloads) · [VMware](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) · [Hashcat](https://hashcat.net/hashcat/) · [John the Ripper](https://www.openwall.com/john/) | Virtualisasi lab terisolasi dan pengujian kekuatan kredensial/*hash* |
 | **Utilitas & Wordlist** | [CyberChef](https://gchq.github.io/CyberChef/) · [VS Code](https://code.visualstudio.com/download) · [SecLists (`rockyou.txt`)](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz) | *Encoding/decoding* berbasis web, editor skrip, dan *wordlist* simulasi autentikasi |
+
+## Tools & Lingkungan Praktik
+
+| Kategori | Tools / Platform | Fungsi dalam Praktik |
+| :--- | :--- | :--- |
+| **Web Proxy & Inspection** | **Browser Developer Tools**, **Burp Suite Community Edition**, **FoxyProxy** | Menganalisis *HTTP request/response headers*, *status codes*, atribut *cookies*, serta mencegat dan memodifikasi lalu lintas HTTP/HTTPS di browser. |
+| **Vulnerability & Recon** | **Nmap**, **ffuf**, **Nuclei**, **SQLMap** | Pemindaian port dan layanan jaringan, *directory/parameter fuzzing*, pemindaian kerentanan berbasis template, serta otomatisasi pengujian *SQL Injection*. |
+| **Target Lab & OS** | **Docker (`vulnerables/web-dvwa`)**, **Kali Linux**, **Windows PowerShell / CMD** | Menjalankan lingkungan aplikasi web rentan secara terisolasi, eksekusi *command-line* Linux, serta manajemen kontainer dan utilitas keamanan. |
+| **Utilities & Wordlists** | **CyberChef**, **Visual Studio Code**, **SecLists (`rockyou.txt`)** | *Encoding/decoding* dan analisis format data berbasis web, penyuntingan skrip/dokumentasi, serta *wordlist* untuk simulasi pengujian autentikasi di lab. |
